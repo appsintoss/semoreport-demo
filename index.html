@@ -162,20 +162,14 @@ table.compare td.good{color:var(--green);font-weight:700}
 
   <!-- ============ 1. ENTRY ============ -->
   <section class="screen active" id="screen-entry">
-    <p class="kicker">세무사 전용 AI 수임 진단</p>
-    <h1>ChatGPT·네이버 AI가<br>우리 사무소를 찾고<br>추천하게 만듭니다</h1>
-    <p class="lead">우리 사무소의 AI 노출 점수를 1분 만에 확인하고, 해지해도 사라지지 않는 독립 홈페이지로 바로 연결합니다.</p>
-
     <div class="card">
-      <div class="field" style="margin-top:0">
-        <label for="f-firm">세무사무소명</label>
-        <input id="f-firm" type="text" value="한결세무회계사무소" autocomplete="off">
-        <p class="error" id="e-firm">사무소명을 입력해 주세요.</p>
-      </div>
+      <p class="eyebrow">세무사 전용 AI 수임 진단</p>
+      <h1>ChatGPT·네이버 AI가<br>우리 사무소를 찾고<br>추천하게 만듭니다</h1>
+      <p class="lead">세무사무소 이름만 넣으면, 고객이 AI에 질문할 때 우리 사무소가 어디서 뜨고 어디서 빠지는지 1분 만에 확인합니다.</p>
       <div class="field">
-        <label for="f-region">지역 (구/동)</label>
-        <input id="f-region" type="text" value="서울 서초구" autocomplete="off">
-        <p class="error" id="e-region">지역을 입력해 주세요.</p>
+        <label for="f-firm">세무사무소명</label>
+        <input id="f-firm" type="text" value="한결세무회계사무소" autocomplete="off" placeholder="예: 한결세무회계사무소">
+        <p class="error" id="e-firm">사무소명을 입력해 주세요.</p>
       </div>
       <div class="field">
         <label for="f-spec">주력 전문분야</label>
@@ -188,7 +182,7 @@ table.compare td.good{color:var(--green);font-weight:700}
           <option value="기장 대행">월 기장 · 종합소득세</option>
         </select>
       </div>
-      <p class="hint">예시 사무소 정보가 미리 입력되어 있습니다. 바꿔서 입력해도 됩니다.</p>
+      <p class="hint">이름만 넣으시면 다음 화면에서 전국 검색 결과를 찾아드려요.</p>
       <div style="margin-top:16px">
         <button class="btn btn-primary" id="btn-start" type="button">AI 노출 진단 시작하기</button>
       </div>
@@ -197,56 +191,60 @@ table.compare td.good{color:var(--green);font-weight:700}
 
     <div class="pillrow">
       <div class="pill"><b>1분</b>진단 시간</div>
-      <div class="pill"><b>1분</b>홈페이지 개설</div>
-      <div class="pill"><b>자동</b>AEO 구조 반영</div>
+      <div class="pill"><b>5개 AI</b>질문 5단계</div>
+      <div class="pill"><b>무가입</b>즉시 확인</div>
     </div>
 
     <div class="card">
       <h3>이 진단은 무엇을 보나요?</h3>
-      <p class="small" style="margin-top:6px">① 독립 홈페이지·유튜브·네이버 언급 등 온라인 실재 여부<br>
-      ② ChatGPT·네이버 AI가 읽을 수 있는 검색 구조가 갖춰졌는지<br>
-      ③ 지역·전문분야 질문에 우리 사무소가 추천되는지</p>
-      <p class="small" style="margin-top:8px">※ 시연판입니다. 실제 크롤링 없이 예시 데이터로 동작합니다.</p>
+      <p class="small" style="margin-top:8px">
+        ① 고객이 <b>사전 맥락 질문 → 지역 추천</b>을 물을 때 우리 사무소가 나오는지<br>
+        ② 잠재 고객이 <b>의심·망설임 단계</b>에서 왜 이탈하는지<br>
+        ③ (선택) 홈페이지·SNS 링크를 넣으시면 AI 봇·구조까지 정밀 점검해 드립니다
+      </p>
+      <p class="small" style="margin-top:8px">※ 시연판입니다. 실제 연동 시 네이버 검색 API와 AI 질의 결과로 동작합니다.</p>
     </div>
   </section>
 
-  <!-- ============ 2. ANALYSIS ============ -->
   <section class="screen" id="screen-analysis">
-    <p class="kicker">진단 분석 중</p>
-    <h2><span id="a-firm-name">한결세무회계사무소</span>의<br>AI 노출을 분석하고 있어요</h2>
-    <p class="lead" style="margin-top:6px"><span id="a-region">서울 서초구</span> · 약 10초 걸립니다</p>
-
     <div class="card">
-      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
-        <span id="a-status">홈페이지 구조 확인 중…</span><span id="a-pct">0%</span>
-      </div>
-      <div class="progress"><i id="a-bar"></i></div>
+      <p class="eyebrow">1단계 검색 · 선택</p>
+      <h2>전국에서 <span id="a-firm-name">한결세무회계사무소</span> 검색 결과를 찾고 있어요</h2>
+      <p class="small">네이버 검색 기준 · 약 10초 걸립니다</p>
+      <div class="prog-top"><span id="a-status">전국 지점·상호 검색 중…</span><b id="a-pct">0%</b></div>
+      <div class="bar"><i id="a-bar"></i></div>
       <ul class="steps" id="a-steps">
-        <li data-step="0"><span class="dot"></span>홈페이지 구조 확인</li>
-        <li data-step="1"><span class="dot"></span>AI 봇 접근 여부 확인</li>
-        <li data-step="2"><span class="dot"></span>네이버·유튜브 언급 확인</li>
-        <li data-step="3"><span class="dot"></span>세무사법 안전 문구 확인</li>
-        <li data-step="4"><span class="dot"></span>점수 계산</li>
+        <li><span class="dot"></span>전국 동일·유사 상호 조회</li>
+        <li><span class="dot"></span>블로그·유튜브·공개 채널 확인</li>
+        <li><span class="dot"></span>5개 AI 질문 노출 시뮬레이션</li>
+        <li><span class="dot"></span>고객 이탈 구간·점수 계산</li>
       </ul>
     </div>
 
     <div class="card" id="a-candidates" style="display:none">
-      <h3>AI가 찾은 우리 사무소 주소 후보</h3>
-      <p class="small" style="margin-top:4px">실제 주소와 다를 수 있어요. 맞는 주소를 골라주세요.</p>
-      <div id="a-cand-list"></div>
-      <button class="cand" id="a-no-site" type="button">
-        <b>홈페이지 없음</b>
-        <span>독립 홈페이지가 없고 블로그만 운영 중이에요</span>
+      <h3>검색된 사무소 중 우리 사무소를 골라주세요</h3>
+      <p class="small">전국 검색 결과 <b id="a-match-cnt">3건</b>이 확인됐습니다. 맞는 곳을 선택해 주세요.</p>
+      <div class="cands" id="a-cand-list"></div>
+      <button class="cand" id="a-no-site" type="button" style="margin-top:8px">
+        <b>찾는 사무소가 목록에 없어요</b>
+        <span>지역을 직접 정해서 계속 진행할게요</span>
       </button>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px dashed #CBD5E1">
+        <div class="field" style="margin-top:0">
+          <label for="a-extra-url">(선택) 홈페이지·블로그·유튜브 주소</label>
+          <input id="a-extra-url" type="text" placeholder="예: https://hangyeol-tax.com 또는 블로그 주소">
+        </div>
+        <p class="hint">넣으시면 웹사이트·AI 봇 접근성까지 더 정확히 진단해 드려요. 없거나 모르시면 비워두고 바로 보셔도 됩니다.</p>
+      </div>
     </div>
 
-    <div style="margin-top:16px">
+    <div class="card">
       <button class="btn btn-primary" id="btn-to-result" type="button" disabled>진단 결과 보기</button>
       <p class="cta-sub" id="a-wait-note">분석이 끝나면 결과 버튼이 켜집니다.</p>
     </div>
   </section>
 
-  <!-- ============ 3. RESULT ============ -->
   <section class="screen" id="screen-result">
     <div class="card">
       <p class="eyebrow">AI 검색 · 수임 진단 리포트 · <span id="r-date"></span></p>
@@ -812,29 +810,23 @@ $("tab-b2c").addEventListener("click", function(){ switchFlow("b2c"); });
 /* ---------- 1. entry ---------- */
 $("btn-start").addEventListener("click", function(){
   var firm = $("f-firm").value.trim();
-  var region = $("f-region").value.trim();
-  var ok = true;
-  if (!firm){ $("e-firm").classList.add("show"); $("f-firm").parentElement.classList.add("invalid"); ok = false; }
-  else { $("e-firm").classList.remove("show"); $("f-firm").parentElement.classList.remove("invalid"); }
-  if (!region){ $("e-region").classList.add("show"); $("f-region").parentElement.classList.add("invalid"); ok = false; }
-  else { $("e-region").classList.remove("show"); $("f-region").parentElement.classList.remove("invalid"); }
-  if (!ok) return;
+  if (!firm){ $("e-firm").classList.add("show"); $("f-firm").parentElement.classList.add("invalid"); return; }
+  $("e-firm").classList.remove("show"); $("f-firm").parentElement.classList.remove("invalid");
   state.firm = firm;
-  state.region = region;
   state.specialty = $("f-spec").value;
   state.slug = makeSlug(firm);
   startAnalysis();
 });
 
 /* ---------- 2. analysis (~10s) ---------- */
-var ANALYSIS_TOTAL = 10; /* seconds */
-var STEP_TIMES = [1.5, 3.5, 5.5, 7.5, 9.6];
-var STEP_LABELS = ["홈페이지 구조 확인 중…","AI 봇 접근 여부 확인 중…","네이버·유튜브 언급 확인 중…","세무사법 안전 문구 확인 중…","점수 계산 중…"];
+var ANALYSIS_TOTAL = 10;
+var STEP_TIMES = [2.0, 4.5, 7.5, 9.6];
+var STEP_LABELS = ["전국 동일·유사 상호 조회 중…","블로그·유튜브·공개 채널 확인 중…","5개 AI 질문 노출 시뮬레이션 중…","고객 이탈 구간·점수 계산 중…"];
 var analysisTimer = null;
 function startAnalysis(){
   $("a-firm-name").textContent = state.firm;
-  $("a-region").textContent = state.region;
   $("a-candidates").style.display = "none";
+  $("a-extra-url").value = "";
   $("btn-to-result").disabled = true;
   $("a-wait-note").textContent = "분석이 끝나면 결과 버튼이 켜집니다.";
   var items = document.querySelectorAll("#a-steps li");
@@ -866,7 +858,7 @@ function startAnalysis(){
         $("a-status").textContent = STEP_LABELS[s];
       }
     }
-    if (!candShown && elapsed >= 3.5){
+    if (!candShown && elapsed >= 3.0){
       candShown = true;
       $("a-candidates").style.display = "block";
     }
@@ -874,31 +866,30 @@ function startAnalysis(){
       clearInterval(analysisTimer);
       $("a-bar").style.width = "100%";
       $("a-pct").textContent = "100%";
-      $("a-status").textContent = "분석 완료";
+      $("a-status").textContent = "검색 완료 · 사무소를 확인해 주세요";
       $("btn-to-result").disabled = false;
-      $("a-wait-note").textContent = "분석이 끝났습니다. 결과를 확인해 주세요.";
+      $("a-wait-note").textContent = "위에서 우리 사무소를 고르시고 결과를 확인하세요. (SNS·홈페이지 주소는 선택)";
     }
   }, 100);
 }
 function buildCandidates(){
-  var stem = state.slug.replace(/-tax$/, "");
   var cands = [
-    { url: state.slug + ".com", note: "AI가 찾은 대표 주소 후보" },
-    { url: stem + ".co.kr", note: "같은 이름의 국내 도메인" },
-    { url: stem + "cpa.com", note: "유사 이름 주소 후보" }
+    { region: "서울 서초구", addr: "서울 서초구 서초대로 · 대표번호 02-555-0142" },
+    { region: "경기 성남시 분당구", addr: "경기 성남시 분당구 황새울로 · 대표번호 031-711-0190" },
+    { region: "부산 해운대구", addr: "부산 해운대구 센텀중앙로 · 대표번호 051-740-0120" }
   ];
   var list = $("a-cand-list");
   list.innerHTML = "";
-  state.urlChoice = cands[0].url;
+  state.region = cands[0].region;
   cands.forEach(function(c, idx){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "cand" + (idx === 0 ? " sel" : "");
     b.innerHTML = "<b></b><span></span>";
-    b.querySelector("b").textContent = c.url;
-    b.querySelector("span").textContent = c.note;
+    b.querySelector("b").textContent = state.firm + " (" + c.region + ")";
+    b.querySelector("span").textContent = c.addr;
     b.addEventListener("click", function(){
-      state.urlChoice = c.url;
+      state.region = c.region;
       var all = list.querySelectorAll(".cand");
       for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
       b.classList.add("sel");
@@ -908,13 +899,15 @@ function buildCandidates(){
   });
   $("a-no-site").classList.remove("sel");
   $("a-no-site").onclick = function(){
-    state.urlChoice = null;
+    state.region = "서울 서초구";
     var all = list.querySelectorAll(".cand");
     for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
     $("a-no-site").classList.add("sel");
   };
 }
 $("btn-to-result").addEventListener("click", function(){
+  var extra = $("a-extra-url").value.trim();
+  state.urlChoice = extra ? extra : null;
   renderResult();
   showScreen("screen-result");
 });
@@ -925,7 +918,7 @@ function renderResult(){
   $("r-firm").textContent = state.firm;
   $("r-region").textContent = state.region;
   $("r-spec").textContent = state.specialty;
-  $("r-url").textContent = state.urlChoice ? state.urlChoice : "홈페이지 없음 (블로그만 운영)";
+  $("r-url").textContent = state.urlChoice ? state.urlChoice : "홈페이지 미입력 (공개 검색 기준 진단)";
   $("r-spec-punch").textContent = state.specialty;
   $("r-spec-worry").textContent = state.specialty;
   $("r-q1").textContent = state.specialty + " 신고·절세 언제 어떻게 준비하나요?";
