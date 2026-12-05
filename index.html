@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>세모리포트 · 세무사 AI 노출 진단 — 1분 자동 개설 시연판</title>
+<style>
+:root{
+  --navy:#0F2A44; --blue:#1D4ED8; --blue-dark:#1E40AF; --ink:#1A2332; --muted:#5B6B7C;
+  --line:#E3E8EE; --bg:#F4F6F8; --amber:#B45309; --amber-bg:#FEF3C7; --green:#15803D;
+  --green-bg:#DCFCE7; --red:#B91C1C; --red-bg:#FEE2E2; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;background:#E9EDF1;color:var(--ink);line-height:1.55}
+h1,h2,h3,p,td,th,li,label,span,div{word-break:keep-all}
+a{color:var(--blue)}
+.app{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 0 1px #D8DEE5}
+.topwrap{position:sticky;top:0;z-index:30}
+.topbar{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:12px 8px;border:0;background:#fff;font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;border-bottom:3px solid transparent}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.02em}
+.brand small{display:block;font-weight:500;font-size:11px;opacity:.75;letter-spacing:0}
+.badge-demo{background:#F59E0B;color:#1A2332;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.screen{display:none;padding:20px 16px 48px}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--blue);margin-bottom:6px}
+h1{font-size:23px;line-height:1.35;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.4;letter-spacing:-.01em}
+h3{font-size:16px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:15px;margin-top:8px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px;color:var(--muted);line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.card h3{margin-bottom:6px}
+.hr{height:1px;background:var(--line);margin:18px 0}
+.btn{display:block;width:100%;padding:15px 16px;border-radius:12px;border:0;font-size:16px;font-weight:700;cursor:pointer;text-align:center;font-family:inherit}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:active{background:var(--blue-dark)}
+.btn-ghost{background:#EEF2F6;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-sm{padding:10px 14px;font-size:14px;width:auto;display:inline-block}
+.cta-sub{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.field{margin-top:14px}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid #CBD5DF;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue)}
+.field textarea{min-height:84px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.error{font-size:12.5px;color:var(--red);margin-top:6px;display:none}
+.error.show{display:block}
+.field.invalid input{border-color:var(--red)}
+.callout{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px 16px;margin-top:16px}
+.callout p{font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.01em}
+.callout .btn{margin-top:14px}
+.pillrow{display:flex;gap:8px;margin-top:16px}
+.pill{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.4}
+.pill b{display:block;font-size:15px;color:var(--blue)}
+.progress{height:8px;background:#E5E8EB;border-radius:99px;overflow:hidden;margin-top:10px}
+.progress>i{display:block;height:100%;background:var(--blue);border-radius:99px;width:0%;transition:width .2s linear}
+.steps{list-style:none;margin-top:16px}
+.steps li{display:flex;align-items:center;gap:10px;padding:9px 2px;font-size:15px;color:var(--muted);border-bottom:1px solid #F0F2F5}
+.steps li:last-child{border-bottom:0}
+.steps .dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid #CBD5DF;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:#fff}
+.steps li.run{color:var(--ink);font-weight:700}
+.steps li.run .dot{border-color:var(--blue);background:var(--blue)}
+.steps li.done{color:var(--ink)}
+.steps li.done .dot{border-color:var(--green);background:var(--green)}
+.cand{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;font-family:inherit}
+.cand b{font-size:15px}
+.cand span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.cand.sel{border-color:var(--blue);background:#EFF6FF}
+.cand.sel b::after{content:"  ✓";color:var(--blue)}
+.score-wrap{display:flex;align-items:center;gap:16px;margin-top:16px}
+.score-ring{position:relative;flex:0 0 120px;width:120px;height:120px}
+.score-ring svg{display:block}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num b{font-size:34px;line-height:1;letter-spacing:-.03em}
+.score-num span{font-size:12px;color:var(--muted);margin-top:2px}
+.score-head{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.score-head .hl{color:var(--amber)}
+table.compare{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;margin-top:10px}
+table.compare th,table.compare td{padding:9px 8px;border-bottom:1px solid #F0F2F5;text-align:left;vertical-align:top;line-height:1.45}
+table.compare th{background:var(--bg);font-size:12.5px}
+table.compare th:first-child,table.compare td:first-child{width:27%}
+table.compare td.bad{color:var(--red)}
+table.compare td.good{color:var(--green);font-weight:700}
+.fix{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px}
+.fix .fix-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fix b{font-size:15px}
+.fix p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.fixtag{flex:0 0 auto;background:var(--amber-bg);color:var(--amber);font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.fixtag.green{background:var(--green-bg);color:var(--green)}
+.fix .opt{font-size:12.5px;font-weight:700;color:var(--blue);margin-top:6px}
+.tier{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px}
+.tier.hot{border-color:var(--blue);background:#EFF6FF}
+.tier b{font-size:15px}
+.tier .price{font-size:18px;font-weight:800;margin-top:2px}
+.tier p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.wsteps{display:flex;gap:4px;margin-top:14px}
+.wstep{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding-top:8px;border-top:3px solid #E5E8EB}
+.wstep.active{color:var(--blue);border-top-color:var(--blue)}
+.wstep.done{color:var(--green);border-top-color:var(--green)}
+.checkline{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:8px;cursor:pointer;font-size:15px}
+.checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue)}
+.checkline small{display:block;color:var(--muted);font-size:12.5px}
+.urlbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:12px;font-size:15px;overflow-wrap:anywhere}
+.urlbox .slugrow{display:flex;align-items:center;gap:4px;margin-top:8px}
+.urlbox .slugrow span{white-space:nowrap;color:var(--muted);font-size:14px}
+.urlbox input{flex:1;min-width:0;padding:9px 10px;border:1.5px solid #CBD5DF;border-radius:8px;font-size:15px;font-family:inherit}
+.notlist{list-style:none;margin-top:10px}
+.notlist li{font-size:14px;padding:6px 0 6px 26px;position:relative}
+.notlist li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+.site{border:1px solid #D8DEE5;border-radius:16px;overflow:hidden;margin-top:14px}
+.site-bar{background:#EDF0F3;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.site-bar .dots{display:flex;gap:5px}
+.site-bar .dots i{width:9px;height:9px;border-radius:50%;background:#CBD5DF;display:block}
+.site-bar .url{flex:1;background:#fff;border:1px solid #D8DEE5;border-radius:99px;padding:4px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-head{background:var(--navy);color:#fff;padding:14px 16px}
+.site-head b{font-size:16px}
+.site-head nav{margin-top:6px;font-size:12.5px;opacity:.85}
+.site-head nav span{margin-right:12px}
+.site-hero{background:#EFF6FF;padding:20px 16px}
+.site-hero h3{font-size:18px;line-height:1.4}
+.site-hero p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.site-sec{padding:16px;border-top:1px solid #EDF0F3}
+.site-sec h4{font-size:14px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#EFF6FF;color:var(--blue-dark);font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px}
+.site-sec p{font-size:13.5px;color:#334155}
+.kv{font-size:13.5px;line-height:1.7}
+.kv b{display:inline-block;min-width:64px;color:var(--muted);font-weight:600}
+.widget{background:#FFFBEB;border:1px solid #FDE68A}
+.widget h3{font-size:16px}
+.bar-row{margin-top:10px;font-size:13px}
+.bar-row .bar{height:10px;background:#E5E8EB;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar-row .bar>i{display:block;height:100%;border-radius:99px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1}
+.foot{padding:20px 16px 32px;text-align:center}
+.foot p{font-size:12px;color:var(--muted);line-height:1.6}
+.okbox{background:var(--green-bg);border:1px solid #86EFAC;color:#14532D;border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;margin-top:12px;display:none}
+.okbox.show{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topwrap">
+    <header class="topbar">
+      <div class="brand">세모리포트<small id="brand-sub">세무사 전용 AI 수임 진단</small></div>
+      <span class="badge-demo">시연판</span>
+    </header>
+    <nav class="tabs">
+      <button class="tab active" id="tab-tax" type="button">세무사용 체험</button>
+      <button class="tab" id="tab-b2c" type="button">자영업자용 체험</button>
+    </nav>
+  </div>
+
+  <!-- ============ 1. ENTRY ============ -->
+  <section class="screen active" id="screen-entry">
+    <p class="kicker">세무사 전용 AI 수임 진단</p>
+    <h1>ChatGPT·네이버 AI가<br>우리 사무소를 찾고<br>추천하게 만듭니다</h1>
+    <p class="lead">우리 사무소의 AI 노출 점수를 1분 만에 확인하고, 해지해도 사라지지 않는 독립 홈페이지로 바로 연결합니다.</p>
+
+    <div class="card">
+      <div class="field" style="margin-top:0">
+        <label for="f-firm">세무사무소명</label>
+        <input id="f-firm" type="text" value="한결세무회계사무소" autocomplete="off">
+        <p class="error" id="e-firm">사무소명을 입력해 주세요.</p>
+      </div>
+      <div class="field">
+        <label for="f-region">지역 (구/동)</label>
+        <input id="f-region" type="text" value="서울 서초구" autocomplete="off">
+        <p class="error" id="e-region">지역을 입력해 주세요.</p>
+      </div>
+      <p class="hint">예시 사무소 정보가 미리 입력되어 있습니다. 바꿔서 입력해도 됩니다.</p>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary" id="btn-start" type="button">AI 노출 진단 시작하기</button>
+      </div>
+      <p class="cta-sub">무료 · 가입 불필요 · 약 10초 소요</p>
+    </div>
+
+    <div class="pillrow">
+      <div class="pill"><b>1분</b>진단 시간</div>
+      <div class="pill"><b>1분</b>홈페이지 개설</div>
+      <div class="pill"><b>자동</b>AEO 구조 반영</div>
+    </div>
+
+    <div class="card">
+      <h3>이 진단은 무엇을 보나요?</h3>
+      <p class="small" style="margin-top:6px">① 독립 홈페이지·유튜브·네이버 언급 등 온라인 실재 여부<br>
+      ② ChatGPT·네이버 AI가 읽을 수 있는 검색 구조가 갖춰졌는지<br>
+      ③ 광고 고시 위반 문구가 없는지</p>
+      <p class="small" style="margin-top:8px">※ 시연판입니다. 실제 크롤링 없이 예시 데이터로 동작합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. ANALYSIS ============ -->
+  <section class="screen" id="screen-analysis">
+    <p class="kicker">진단 분석 중</p>
+    <h2><span id="a-firm-name">한결세무회계사무소</span>의<br>AI 노출을 분석하고 있어요</h2>
+    <p class="lead" style="margin-top:6px"><span id="a-region">서울 서초구</span> · 약 10초 걸립니다</p>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
+        <span id="a-status">홈페이지 구조 확인 중…</span><span id="a-pct">0%</span>
+      </div>
+      <div class="progress"><i id="a-bar"></i></div>
+      <ul class="steps" id="a-steps">
+        <li data-step="0"><span class="dot"></span>홈페이지 구조 확인</li>
+        <li data-step="1"><span class="dot"></span>AI 봇 접근 여부 확인</li>
+        <li data-step="2"><span class="dot"></span>네이버·유튜브 언급 확인</li>
+        <li data-step="3"><span class="dot"></span>세무사법 안전 문구 확인</li>
+        <li data-step="4"><span class="dot"></span>점수 계산</li>
+      </ul>
+    </div>
+
+    <div class="card" id="a-candidates" style="display:none">
+      <h3>AI가 찾은 우리 사무소 주소 후보</h3>
+      <p class="small" style="margin-top:4px">실제 주소와 다를 수 있어요. 맞는 주소를 골라주세요.</p>
+      <div id="a-cand-list"></div>
+      <button class="cand" id="a-no-site" type="button">
+        <b>홈페이지 없음</b>
+        <span>독립 홈페이지가 없고 블로그만 운영 중이에요</span>
+      </button>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="btn-to-result" type="button" disabled>진단 결과 보기</button>
+      <p class="cta-sub" id="a-wait-note">분석이 끝나면 결과 버튼이 켜집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. RESULT ============ -->
+  <section class="screen" id="screen-result">
+    <p class="kicker">진단 결과 · <span id="r-date"></span></p>
+    <h2><span id="r-firm">한결세무회계사무소</span></h2>
+    <p class="muted" style="font-size:14px;margin-top:2px"><span id="r-region">서울 서초구</span> · 분석 주소: <span id="r-url">hangyeol-tax.com</span></p>
+
+    <div class="score-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#E5E8EB" stroke-width="10"></circle>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#D97706" stroke-width="10" stroke-linecap="round" stroke-dasharray="186.2 326.7" transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <div class="score-num"><b>57</b><span>/ 100점</span></div>
+      </div>
+      <p class="score-head"><span class="hl">57점 =<br>AI가 당신을 <br>모릅니다</span></p>
+    </div>
+    <p class="small" style="margin-top:10px">공개 웹·봇 접근성·세무사법 안전성 준비도 기준입니다. AI 노출을 보장하는 점수가 아닙니다.</p>
+
+    <div class="callout">
+      <p>지금 쓰는 홈페이지는 해지하면 사라집니다. 이건 해지해도 영구히 당신 것입니다.</p>
+      <button class="btn btn-primary" id="cta-top" type="button">1분 만에 내 홈페이지 만들기</button>
+    </div>
+
+    <div class="card">
+      <h3>AI가 보는 우리 사무소 vs 동네 경쟁사</h3>
+      <table class="compare">
+        <thead><tr><th>항목</th><th>우리 사무소</th><th>동네 A 세무법인</th></tr></thead>
+        <tbody>
+          <tr><td>독립 홈페이지</td><td class="bad">✕ 없음 · 블로그만</td><td class="good">✓ 있음</td></tr>
+          <tr><td>AI 답변 노출</td><td class="bad">✕ AI가 찾지 못함</td><td class="good">✓ 자주 노출됨</td></tr>
+          <tr><td>지역·전문 페이지</td><td class="bad">✕ 없음</td><td class="good">✓ 서초·법인세 페이지 있음</td></tr>
+          <tr><td>상담 신청 경로</td><td class="bad">✕ 전화번호만</td><td class="good">✓ 상담 폼 + 카톡</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:8px">※ 위 표는 시연용 예시 데이터입니다. 실제 경쟁사 언급 횟수는 실시간 AI 질의(2단계)에서만 측정합니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>지금 고치면 바로 오르는 3가지</h3>
+      <div class="fix">
+        <div class="fix-top"><b>1. AI가 읽는 독립 홈페이지 개설</b><span class="fixtag">+18점</span></div>
+        <p>ChatGPT·네이버 AI가 우리 사무소를 찾고 추천하게 만듭니다.</p>
+        <p class="opt">독립 도메인 · AEO 구조 자동 생성</p>
+      </div>
+      <div class="fix">
+        <div class="fix-top"><b>2. 지역·전문화 페이지 추가</b><span class="fixtag">+13점</span></div>
+        <p>“서초구 법인세”처럼 고객이 실제로 묻는 질문에 답하는 페이지를 만듭니다.</p>
+        <p class="opt">지역·전문화 페이지 자동 발행</p>
+      </div>
+      <div class="fix">
+        <div class="fix-top"><b>3. 상담·리드 경로 만들기</b><span class="fixtag">+12점</span></div>
+        <p>동종업계 자가진단 위젯과 표준 상담 폼으로 상담 신청을 받습니다.</p>
+        <p class="opt">자가진단 위젯 + 표준 상담 폼</p>
+      </div>
+      <p class="small" style="margin-top:10px">3가지를 모두 고치면 57점 → 100점. 점수는 준비도 기준이며, AI 노출을 보장하지 않습니다.</p>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="cta-mid" type="button">지금 고치기 — 무료 자동 개설 시작</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:#86EFAC;background:#F0FDF4">
+      <h3>✓ 2026 국세청 광고 고시(제2026-32호) 위반 문구 자동 점검 통과</h3>
+      <p class="small" style="margin-top:6px">생성되는 홈페이지에는 우월성 표시·수임료 비교·근거 없는 성과 수치 문구가 들어가지 않습니다. 징계 걱정 없이 사용하세요.</p>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="cta-bottom" type="button">무료로 홈페이지 개설하기</button>
+      <p class="cta-sub">사업자등록번호·간편인증·결제 카드는 홈페이지 완성 확인 뒤에 요청합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ B2C 1. ENTRY ============ -->
+  <section class="screen" id="screen-b2c-entry">
+    <p class="kicker">자영업자용 AI 노출 진단</p>
+    <h1>AI가 내 가게를<br>추천하는지<br>10초 만에 확인하세요</h1>
+    <p class="lead">인증서 없이 가게 이름과 지역만 입력하면, AI 노출 점수와 올해 남은 세금 마감일을 알려드립니다.</p>
+
+    <div class="card">
+      <div class="field" style="margin-top:0">
+        <label for="b-firm">가게 이름</label>
+        <input id="b-firm" type="text" value="서초분식" autocomplete="off">
+        <p class="error" id="be-firm">가게 이름을 입력해 주세요.</p>
+      </div>
+      <div class="field">
+        <label for="b-region">지역 (구/동)</label>
+        <input id="b-region" type="text" value="서울 서초구" autocomplete="off">
+        <p class="error" id="be-region">지역을 입력해 주세요.</p>
+      </div>
+      <p class="hint">예시 가게 정보가 미리 입력되어 있습니다. 바꿔서 입력해도 됩니다.</p>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary" id="btn-b2c-start" type="button">내 가게 AI 노출 확인하기</button>
+      </div>
+      <p class="cta-sub">10초 입력 · 인증서 불필요 · 무료</p>
+    </div>
+
+    <div class="pillrow">
+      <div class="pill"><b>10초</b>입력 시간</div>
+      <div class="pill"><b>인증서</b>불필요</div>
+      <div class="pill"><b>세금 마감일</b>자동 안내</div>
+    </div>
+
+    <div class="card">
+      <h3>이 진단은 무엇을 보나요?</h3>
+      <p class="small" style="margin-top:6px">① AI가 내 가게를 검색 결과·답변에 노출하는지<br>
+      ② 지도·리뷰 등 온라인 실재 여부<br>
+      ③ 올해 남은 세금 마감일(부가세·종소세)</p>
+      <p class="small" style="margin-top:8px">※ 시연판입니다. 실제 크롤링 없이 예시 데이터로 동작합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ B2C 2. ANALYSIS ============ -->
+  <section class="screen" id="screen-b2c-analysis">
+    <p class="kicker">진단 분석 중</p>
+    <h2><span id="ba-firm-name">서초분식</span>의<br>AI 노출을 분석하고 있어요</h2>
+    <p class="lead" style="margin-top:6px"><span id="ba-region">서울 서초구</span> · 약 10초 걸립니다</p>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
+        <span id="ba-status">AI 검색 노출 확인 중…</span><span id="ba-pct">0%</span>
+      </div>
+      <div class="progress"><i id="ba-bar"></i></div>
+      <ul class="steps" id="ba-steps">
+        <li data-step="0"><span class="dot"></span>AI 검색 노출 확인</li>
+        <li data-step="1"><span class="dot"></span>지도·리뷰 노출 확인</li>
+        <li data-step="2"><span class="dot"></span>세금 마감일 확인</li>
+        <li data-step="3"><span class="dot"></span>점수 계산</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="btn-b2c-to-result" type="button" disabled>진단 결과 보기</button>
+      <p class="cta-sub" id="ba-wait-note">분석이 끝나면 결과 버튼이 켜집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ B2C 3. RESULT ============ -->
+  <section class="screen" id="screen-b2c-result">
+    <p class="kicker">진단 결과 · <span id="br-date"></span></p>
+    <h2><span id="br-firm">서초분식</span></h2>
+    <p class="muted" style="font-size:14px;margin-top:2px"><span id="br-region">서울 서초구</span> · 자영업자용 진단 (예시 데이터)</p>
+
+    <div class="score-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#E5E8EB" stroke-width="10"></circle>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#D97706" stroke-width="10" stroke-linecap="round" stroke-dasharray="137.2 326.7" transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <div class="score-num"><b>42</b><span>/ 100점</span></div>
+      </div>
+      <p class="score-head"><span class="hl">42점 =<br>AI가 내 가게를<br>아직 잘 모릅니다</span></p>
+    </div>
+    <p class="small" style="margin-top:10px">AI 노출 준비도 기준의 예시 점수입니다. AI 노출을 보장하는 점수가 아닙니다.</p>
+
+    <div class="card">
+      <h3>다가오는 세금 마감일</h3>
+      <p class="small" style="margin-top:6px">· 2026-12-10(목) 11월분 원천세 신고·납부<br>
+      · 2027-01-25(월) 2026년 2기 부가가치세 확정신고·납부 (일반과세자 7~12월분, 간이과세자 1년분)<br>
+      · 2027-05-31(월) 2026년 귀속 종합소득세 신고·납부 (성실신고확인대상자는 6월 30일)</p>
+    </div>
+
+    <div class="card">
+      <h3>자금일보가 필요하신가요?</h3>
+      <p style="font-size:15px;margin-top:6px">세금 납부 3일 전 알림 등 자금일보는 많은 세무사무실이 수임 고객에게 기본 제공 중인 기능입니다. 세무사무실에 문의해 보세요.</p>
+    </div>
+
+    <div class="card">
+      <h3>우리 지역 자금일보 제공 세무사무실</h3>
+      <p class="small" style="margin-top:4px">플랫폼이 한 곳을 배정하지 않습니다. 직접 골라 연락해 주세요.</p>
+      <div class="fix">
+        <div class="fix-top"><b>서초구 A 세무법인</b><span class="fixtag green">자금일보 제공</span></div>
+        <p>법인세·부가세 · 서울 서초구</p>
+        <div style="margin-top:8px"><button class="btn btn-ghost btn-sm b2c-call" type="button" data-phone="02-2345-6789">02-2345-6789로 연락</button></div>
+      </div>
+      <div class="fix">
+        <div class="fix-top"><b>서초구 B 세무회계사무소</b><span class="fixtag green">자금일보 제공</span></div>
+        <p>기장·부가세 · 서울 서초구</p>
+        <div style="margin-top:8px"><button class="btn btn-ghost btn-sm b2c-call" type="button" data-phone="02-3456-7890">02-3456-7890으로 연락</button></div>
+      </div>
+      <div class="fix">
+        <div class="fix-top"><b>서초구 C 세무법인</b><span class="fixtag green">자금일보 제공</span></div>
+        <p>양도·상속증여 · 서울 서초구</p>
+        <div style="margin-top:8px"><button class="btn btn-ghost btn-sm b2c-call" type="button" data-phone="02-4567-8901">02-4567-8901로 연락</button></div>
+      </div>
+      <p class="small" style="margin-top:10px">※ 위 사무실은 예시입니다. 실제 업체와 무관합니다.<br>인증서 연동은 세무사 연결 이후 단계에서 안내합니다.</p>
+    </div>
+
+    <button class="btn btn-ghost" id="btn-b2c-restart" type="button">처음부터 다시 보기</button>
+  </section>
+
+  <!-- ============ 4. ONBOARDING ============ -->
+  <section class="screen" id="screen-onboard">
+    <p class="kicker">1분 자동 개설</p>
+    <h2><span id="ob-firm-title">한결세무회계사무소</span> 홈페이지 만들기</h2>
+
+    <div class="wsteps" id="ob-steps">
+      <div class="wstep active" data-w="1">1 · 정보 확인</div>
+      <div class="wstep" data-w="2">2 · 전문분야</div>
+      <div class="wstep" data-w="3">3 · 주소</div>
+      <div class="wstep" data-w="4">4 · 생성</div>
+    </div>
+
+    <!-- step 1 -->
+    <div id="ob-step-1">
+      <div class="card">
+        <p class="small">진단에서 가져온 정보입니다. 틀린 부분만 고쳐주세요.</p>
+        <div class="field">
+          <label for="ob-firm">세무사무소명</label>
+          <input id="ob-firm" type="text" value="한결세무회계사무소">
+        </div>
+        <div class="field">
+          <label for="ob-region">지역 (구/동)</label>
+          <input id="ob-region" type="text" value="서울 서초구">
+        </div>
+        <div class="field">
+          <label for="ob-phone">대표 전화번호</label>
+          <input id="ob-phone" type="tel" value="02-1234-5678">
+        </div>
+        <div class="field">
+          <label for="ob-rep">대표 세무사 성함</label>
+          <input id="ob-rep" type="text" value="김한결 세무사">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="ob-next-1" type="button">다음 — 전문분야 선택</button>
+    </div>
+
+    <!-- step 2 -->
+    <div id="ob-step-2" style="display:none">
+      <div class="card">
+        <h3>전문분야를 골라주세요</h3>
+        <p class="small" style="margin-top:4px">고른 분야로 전문 페이지를 자동 생성합니다. 나중에 바꿀 수 있어요.</p>
+        <div id="ob-specs"></div>
+        <div class="field">
+          <label for="ob-intro">한 줄 소개</label>
+          <textarea id="ob-intro">서초구 법인세·부가세 전문, 중소기업과 소상공인의 세무 파트너입니다.</textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" id="ob-back-2" type="button" style="flex:0 0 96px">이전</button>
+        <button class="btn btn-primary" id="ob-next-2" type="button" style="flex:1">다음 — 홈페이지 주소</button>
+      </div>
+    </div>
+
+    <!-- step 3 -->
+    <div id="ob-step-3" style="display:none">
+      <div class="card">
+        <h3>홈페이지 주소</h3>
+        <p class="small" style="margin-top:4px">사무소명에서 주소를 자동 생성했습니다.</p>
+        <div class="urlbox">
+          <span class="muted" style="font-size:13px">내 홈페이지 주소</span>
+          <div class="slugrow"><span>semoreport.com/s/</span><input id="ob-slug" type="text" value="hangyeol-tax" autocomplete="off"></div>
+        </div>
+        <p class="hint">주소는 나중에 바꿀 수 있어요. 지금은 넘어가도 됩니다.</p>
+        <div class="hr"></div>
+        <h3>지금은 필요 없는 것</h3>
+        <ul class="notlist">
+          <li>로고·사진 — 없어도 홈페이지가 만들어집니다</li>
+          <li>사업자등록번호·간편인증 — 완성 화면 확인 뒤에 요청합니다</li>
+          <li>결제 카드 — 기본 홈페이지는 무료, 카드 요구가 없습니다</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" id="ob-back-3" type="button" style="flex:0 0 96px">이전</button>
+        <button class="btn btn-primary" id="ob-generate" type="button" style="flex:1">홈페이지 생성하기</button>
+      </div>
+    </div>
+
+    <!-- step 4 : generating -->
+    <div id="ob-step-4" style="display:none">
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <h3>홈페이지를 만들고 있어요</h3>
+        <p class="small" style="margin-top:4px">30초 안에 끝납니다. 기다리지 않고 바로 확인하세요.</p>
+        <div class="progress" style="margin-top:16px"><i id="g-bar"></i></div>
+        <p style="font-size:14px;font-weight:700;margin-top:10px" id="g-status">홈페이지 뼈대 만드는 중…</p>
+        <ul class="steps" id="g-steps" style="text-align:left">
+          <li data-step="0"><span class="dot"></span>홈페이지 뼈대 생성</li>
+          <li data-step="1"><span class="dot"></span>소개·전문분야 페이지 작성</li>
+          <li data-step="2"><span class="dot"></span>AI 검색 구조 적용</li>
+          <li data-step="3"><span class="dot"></span>자가진단 위젯 연결</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. FINISHED ============ -->
+  <section class="screen" id="screen-finished">
+    <p class="kicker">개설 완료</p>
+    <h2>홈페이지가 완성되었습니다</h2>
+    <p class="lead">해지해도 사라지지 않는, <span id="fin-firm">한결세무회계사무소</span>의 독립 홈페이지입니다.</p>
+
+    <div class="card">
+      <p class="small">내 홈페이지 주소</p>
+      <div class="urlbox" style="margin-top:6px">
+        <span id="fin-url" style="font-weight:700">semoreport.com/s/hangyeol-tax</span>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-ghost btn-sm" id="btn-copy-url" type="button">주소 복사</button>
+      </div>
+    </div>
+
+    <!-- generated homepage preview -->
+    <div class="site" id="site-preview">
+      <div class="site-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url" id="site-url">semoreport.com/s/hangyeol-tax</span>
+      </div>
+      <div class="site-head">
+        <b id="site-firm">한결세무회계사무소</b>
+        <nav><span>소개</span><span>전문분야</span><span>상담신청</span></nav>
+      </div>
+      <div class="site-hero">
+        <h3 id="site-hero">서초구 법인세·부가세,<br>한결세무회계사무소가 함께합니다</h3>
+        <p id="site-intro">서초구 법인세·부가세 전문, 중소기업과 소상공인의 세무 파트너입니다.</p>
+      </div>
+      <div class="site-sec">
+        <h4>전문분야</h4>
+        <div class="chips" id="site-specs"></div>
+        <p class="small" style="margin-top:8px">분야별 페이지는 자동으로 생성됩니다. 예) <span id="site-spec-url">semoreport.com/s/hangyeol-tax/법인세</span></p>
+      </div>
+      <div class="site-sec">
+        <h4>우리 사무소 소개</h4>
+        <p><span id="site-rep">김한결 세무사</span>가 직접 상담합니다. 복잡한 세무를 알기 쉽게 풀어드리고, 신고·기장·절세까지 한 번에 챙깁니다.</p>
+      </div>
+      <div class="site-sec">
+        <h4>오시는 길 · 연락처</h4>
+        <p class="kv"><b>전화</b><span id="site-phone">02-1234-5678</span><br>
+        <b>주소</b><span id="site-addr">서울 서초구 서초대로 77길 11, 3층</span><br>
+        <b>시간</b>평일 09:00–18:00 (점심 12:00–13:00)</p>
+      </div>
+      <div class="site-sec" id="consult-sec">
+        <h4>세무 상담 신청</h4>
+        <div class="field" style="margin-top:0">
+          <label for="c-name">이름</label>
+          <input id="c-name" type="text" placeholder="예: 박서초">
+        </div>
+        <div class="field">
+          <label for="c-phone">연락처</label>
+          <input id="c-phone" type="tel" placeholder="예: 010-1234-5678">
+        </div>
+        <div class="field">
+          <label for="c-msg">문의 내용</label>
+          <textarea id="c-msg" placeholder="예: 법인세 신고 비용이 궁금합니다"></textarea>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" id="btn-consult" type="button">상담 신청하기</button>
+        </div>
+        <div class="okbox" id="consult-ok">상담 신청이 접수되었습니다. (시연판이라 실제 전송되지 않습니다)</div>
+      </div>
+    </div>
+
+    <!-- self-diagnosis widget sample -->
+    <div class="card widget">
+      <h3>동종업계 자가진단 위젯 — 샘플</h3>
+      <p class="small" style="margin-top:4px">우리 업종 세금 부담, 동종업계와 비교해보기</p>
+      <div class="field">
+        <label for="w-biz">업종</label>
+        <select id="w-biz">
+          <option value="음식점">음식점</option>
+          <option value="도소매">도소매</option>
+          <option value="병원·의원">병원·의원</option>
+          <option value="IT·프리랜서">IT·프리랜서</option>
+          <option value="제조업">제조업</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="w-sales">연 매출 구간</label>
+        <select id="w-sales">
+          <option value="1억 미만">1억 미만</option>
+          <option value="1억~5억" selected>1억~5억</option>
+          <option value="5억~10억">5억~10억</option>
+          <option value="10억 이상">10억 이상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="w-staff">직원 수</label>
+        <select id="w-staff">
+          <option value="없음">없음 (1인)</option>
+          <option value="1~4명" selected>1~4명</option>
+          <option value="5~9명">5~9명</option>
+          <option value="10명 이상">10명 이상</option>
+        </select>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="btn-widget" type="button">진단 결과 보기</button>
+      </div>
+      <div id="widget-result" style="display:none;margin-top:14px">
+        <p style="font-size:15px;font-weight:800" id="w-verdict"></p>
+        <div class="bar-row"><span>입력하신 조건 (예시)</span>
+          <div class="bar"><i id="w-bar-you" style="width:0%;background:#1D4ED8"></i></div>
+        </div>
+        <div class="bar-row"><span>동종업계 평균 (익명 집계, 예시)</span>
+          <div class="bar"><i id="w-bar-avg" style="width:0%;background:#94A3B8"></i></div>
+        </div>
+        <p class="small" style="margin-top:8px">업종코드·지역 단위 비식별 익명 집계 통계만 사용합니다. 개별 거래처 데이터는 쓰지 않습니다.</p>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" id="btn-widget-cta" type="button">세무 상담 신청하기</button>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">이 위젯이 홈페이지 앞단에 달리면, 소상공인의 상담 신청이 리드로 들어옵니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>다음 단계</h3>
+      <p class="small" style="margin-top:6px">· 사업자등록번호·간편인증은 홈페이지 공개·리드 수신 시점에 확인합니다.<br>
+      · 지금은 결제 카드 요구가 없습니다. 기본 홈페이지는 무료입니다.<br>
+      · 1순위 점검 신청은 아래에서 할 수 있습니다.<br>
+      · 2026 국세청 광고 고시(제2026-32호) 위반 문구 자동 점검 통과 — 우월성 표시·수임료 비교·성과 수치 문구 없음</p>
+    </div>
+
+    <div class="card" id="upsell">
+      <h3>진단에서 빠진 부분, 우리 사무실 순서부터 잡아드립니다</h3>
+      <p style="font-size:14.5px;margin-top:8px">방금 확인된 AI 검색 미노출과 지역 검색 누락은 사무실 전문 분야와 지역 경쟁에 따라 먼저 손댈 순서가 다릅니다. 무작정 시작하기 전에 현재 사무실 상황에서 가장 효과가 빠른 1순위부터 짚어드릴까요?</p>
+      <p class="small" style="margin-top:10px">전문가 1:1 점검은 하루 접수 건수가 한정되어 있어, 남겨주신 순서대로 확인 후 연락드립니다.</p>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="btn-upsell-consult" type="button">내 사무실 1순위 점검 · 상담 요청하기</button>
+      </div>
+    </div>
+
+    </div>
+
+    <button class="btn btn-ghost" id="btn-restart" type="button">처음부터 다시 보기</button>
+  </section>
+
+  <footer class="foot">
+    <p>시연판입니다. 실제 크롤링·API 연동 없이 예시 데이터로 동작합니다.<br>사용된 사무소명·수치는 가상의 예시이며, 실제 업체와 무관합니다.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- state ---------- */
+var state = {
+  firm: "한결세무회계사무소",
+  region: "서울 서초구",
+  phone: "02-1234-5678",
+  rep: "김한결 세무사",
+  intro: "서초구 법인세·부가세 전문, 중소기업과 소상공인의 세무 파트너입니다.",
+  specialties: ["법인세 신고", "부가가치세"],
+  slug: "hangyeol-tax",
+  urlChoice: "hangyeol-tax.com",   /* null = no homepage */
+  score: 57,
+  bFirm: "서초분식",
+  bRegion: "서울 서초구"
+};
+var SPEC_OPTIONS = [
+  { name: "법인세 신고", desc: "법인세·법인 조정" },
+  { name: "부가가치세", desc: "부가세 신고·환급" },
+  { name: "양도소득세", desc: "부동산·주식 양도" },
+  { name: "상속·증여세", desc: "상속·증여 설계" },
+  { name: "기장 대행", desc: "월 장부·신고 대행" },
+  { name: "법인전환", desc: "개인→법인 전환" }
+];
+
+/* ---------- romanization (Revised Romanization) ---------- */
+var CHO = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+var JUNG = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+var JONG = ["","k","k","k","n","n","n","t","l","l","l","l","l","l","l","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+function romanize(str){
+  var out = "";
+  for (var i = 0; i < str.length; i++){
+    var code = str.charCodeAt(i);
+    if (code >= 0xAC00 && code <= 0xD7A3){
+      var s = code - 0xAC00;
+      var cho = Math.floor(s / 588);
+      var jung = Math.floor((s % 588) / 28);
+      var jong = s % 28;
+      out += CHO[cho] + JUNG[jung] + JONG[jong];
+    } else if ((code >= 97 && code <= 122) || (code >= 48 && code <= 57)){
+      out += str.charAt(i);
+    } else if (code >= 65 && code <= 90){
+      out += str.charAt(i).toLowerCase();
+    }
+    /* spaces and other characters are dropped */
+  }
+  return out;
+}
+var SLUG_SUFFIXES = ["semuhoegyesamuso","semuhoegye","semubeopin","semusamuso","semusa","hoegyesamuso","samuso","beopin","hoegye"];
+function makeSlug(firm){
+  var rom = romanize(firm);
+  for (var i = 0; i < SLUG_SUFFIXES.length; i++){
+    rom = rom.split(SLUG_SUFFIXES[i]).join("");
+  }
+  if (rom.length < 2) rom = "my-office";
+  return rom + "-tax";
+}
+
+/* ---------- helpers ---------- */
+function showScreen(id){
+  var screens = document.querySelectorAll(".screen");
+  for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function todayKo(){
+  var d = new Date();
+  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+}
+
+/* ---------- flow tabs ---------- */
+var currentFlow = "tax";
+var b2cTimer = null;
+function switchFlow(flow){
+  currentFlow = flow;
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++){
+    tabs[i].classList.toggle("active", tabs[i].id === ("tab-" + flow));
+  }
+  $("brand-sub").textContent = flow === "tax" ? "세무사 전용 AI 수임 진단" : "자영업자용 AI 노출 진단";
+  if (analysisTimer) clearInterval(analysisTimer);
+  if (b2cTimer) clearInterval(b2cTimer);
+  if (genTimer) clearInterval(genTimer);
+  showScreen(flow === "tax" ? "screen-entry" : "screen-b2c-entry");
+}
+$("tab-tax").addEventListener("click", function(){ switchFlow("tax"); });
+$("tab-b2c").addEventListener("click", function(){ switchFlow("b2c"); });
+
+/* ---------- 1. entry ---------- */
+$("btn-start").addEventListener("click", function(){
+  var firm = $("f-firm").value.trim();
+  var region = $("f-region").value.trim();
+  var ok = true;
+  if (!firm){ $("e-firm").classList.add("show"); $("f-firm").parentElement.classList.add("invalid"); ok = false; }
+  else { $("e-firm").classList.remove("show"); $("f-firm").parentElement.classList.remove("invalid"); }
+  if (!region){ $("e-region").classList.add("show"); $("f-region").parentElement.classList.add("invalid"); ok = false; }
+  else { $("e-region").classList.remove("show"); $("f-region").parentElement.classList.remove("invalid"); }
+  if (!ok) return;
+  state.firm = firm;
+  state.region = region;
+  state.slug = makeSlug(firm);
+  startAnalysis();
+});
+
+/* ---------- 2. analysis (~10s) ---------- */
+var ANALYSIS_TOTAL = 10; /* seconds */
+var STEP_TIMES = [1.5, 3.5, 5.5, 7.5, 9.6];
+var STEP_LABELS = ["홈페이지 구조 확인 중…","AI 봇 접근 여부 확인 중…","네이버·유튜브 언급 확인 중…","세무사법 안전 문구 확인 중…","점수 계산 중…"];
+var analysisTimer = null;
+function startAnalysis(){
+  $("a-firm-name").textContent = state.firm;
+  $("a-region").textContent = state.region;
+  $("a-candidates").style.display = "none";
+  $("btn-to-result").disabled = true;
+  $("a-wait-note").textContent = "분석이 끝나면 결과 버튼이 켜집니다.";
+  var items = document.querySelectorAll("#a-steps li");
+  for (var i = 0; i < items.length; i++){
+    items[i].classList.remove("run","done");
+    items[i].querySelector(".dot").textContent = "";
+  }
+  $("a-bar").style.width = "0%";
+  $("a-pct").textContent = "0%";
+  $("a-status").textContent = STEP_LABELS[0];
+  buildCandidates();
+  showScreen("screen-analysis");
+  var start = Date.now();
+  var candShown = false;
+  if (analysisTimer) clearInterval(analysisTimer);
+  analysisTimer = setInterval(function(){
+    var elapsed = (Date.now() - start) / 1000;
+    var pct = Math.min(100, Math.round(elapsed / ANALYSIS_TOTAL * 100));
+    $("a-bar").style.width = pct + "%";
+    $("a-pct").textContent = pct + "%";
+    for (var s = 0; s < STEP_TIMES.length; s++){
+      var li = items[s];
+      if (elapsed >= STEP_TIMES[s]){
+        li.classList.remove("run"); li.classList.add("done");
+        li.querySelector(".dot").textContent = "✓";
+      } else if (s === 0 || elapsed >= STEP_TIMES[s - 1]){
+        li.classList.add("run");
+        li.querySelector(".dot").textContent = "…";
+        $("a-status").textContent = STEP_LABELS[s];
+      }
+    }
+    if (!candShown && elapsed >= 3.5){
+      candShown = true;
+      $("a-candidates").style.display = "block";
+    }
+    if (elapsed >= ANALYSIS_TOTAL){
+      clearInterval(analysisTimer);
+      $("a-bar").style.width = "100%";
+      $("a-pct").textContent = "100%";
+      $("a-status").textContent = "분석 완료";
+      $("btn-to-result").disabled = false;
+      $("a-wait-note").textContent = "분석이 끝났습니다. 결과를 확인해 주세요.";
+    }
+  }, 100);
+}
+function buildCandidates(){
+  var stem = state.slug.replace(/-tax$/, "");
+  var cands = [
+    { url: state.slug + ".com", note: "AI가 찾은 대표 주소 후보" },
+    { url: stem + ".co.kr", note: "같은 이름의 국내 도메인" },
+    { url: stem + "cpa.com", note: "유사 이름 주소 후보" }
+  ];
+  var list = $("a-cand-list");
+  list.innerHTML = "";
+  state.urlChoice = cands[0].url;
+  cands.forEach(function(c, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cand" + (idx === 0 ? " sel" : "");
+    b.innerHTML = "<b></b><span></span>";
+    b.querySelector("b").textContent = c.url;
+    b.querySelector("span").textContent = c.note;
+    b.addEventListener("click", function(){
+      state.urlChoice = c.url;
+      var all = list.querySelectorAll(".cand");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
+      b.classList.add("sel");
+      $("a-no-site").classList.remove("sel");
+    });
+    list.appendChild(b);
+  });
+  $("a-no-site").classList.remove("sel");
+  $("a-no-site").onclick = function(){
+    state.urlChoice = null;
+    var all = list.querySelectorAll(".cand");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
+    $("a-no-site").classList.add("sel");
+  };
+}
+$("btn-to-result").addEventListener("click", function(){
+  renderResult();
+  showScreen("screen-result");
+});
+
+/* ---------- 3. result ---------- */
+function renderResult(){
+  $("r-date").textContent = todayKo();
+  $("r-firm").textContent = state.firm;
+  $("r-region").textContent = state.region;
+  $("r-url").textContent = state.urlChoice ? state.urlChoice : "홈페이지 없음 (블로그만 운영)";
+}
+function startOnboarding(){
+  $("ob-firm-title").textContent = state.firm;
+  $("ob-firm").value = state.firm;
+  $("ob-region").value = state.region;
+  $("ob-phone").value = state.phone;
+  $("ob-rep").value = state.rep;
+  $("ob-intro").value = state.intro;
+  $("ob-slug").value = state.slug;
+  buildSpecChecks();
+  obStep(1);
+  showScreen("screen-onboard");
+}
+$("cta-top").addEventListener("click", startOnboarding);
+$("cta-mid").addEventListener("click", startOnboarding);
+$("cta-bottom").addEventListener("click", startOnboarding);
+
+/* ---------- B2C: entry ---------- */
+$("btn-b2c-start").addEventListener("click", function(){
+  var firm = $("b-firm").value.trim();
+  var region = $("b-region").value.trim();
+  var ok = true;
+  if (!firm){ $("be-firm").classList.add("show"); $("b-firm").parentElement.classList.add("invalid"); ok = false; }
+  else { $("be-firm").classList.remove("show"); $("b-firm").parentElement.classList.remove("invalid"); }
+  if (!region){ $("be-region").classList.add("show"); $("b-region").parentElement.classList.add("invalid"); ok = false; }
+  else { $("be-region").classList.remove("show"); $("b-region").parentElement.classList.remove("invalid"); }
+  if (!ok) return;
+  state.bFirm = firm;
+  state.bRegion = region;
+  startB2cAnalysis();
+});
+
+/* ---------- B2C: analysis (~10s) ---------- */
+var B2C_TOTAL = 10; /* seconds */
+var B2C_STEP_TIMES = [2, 4.5, 7, 9.6];
+var B2C_STEP_LABELS = ["AI 검색 노출 확인 중…","지도·리뷰 노출 확인 중…","세금 마감일 확인 중…","점수 계산 중…"];
+function startB2cAnalysis(){
+  $("ba-firm-name").textContent = state.bFirm;
+  $("ba-region").textContent = state.bRegion;
+  $("btn-b2c-to-result").disabled = true;
+  $("ba-wait-note").textContent = "분석이 끝나면 결과 버튼이 켜집니다.";
+  var items = document.querySelectorAll("#ba-steps li");
+  for (var i = 0; i < items.length; i++){
+    items[i].classList.remove("run","done");
+    items[i].querySelector(".dot").textContent = "";
+  }
+  $("ba-bar").style.width = "0%";
+  $("ba-pct").textContent = "0%";
+  $("ba-status").textContent = B2C_STEP_LABELS[0];
+  showScreen("screen-b2c-analysis");
+  var start = Date.now();
+  if (b2cTimer) clearInterval(b2cTimer);
+  b2cTimer = setInterval(function(){
+    var elapsed = (Date.now() - start) / 1000;
+    var pct = Math.min(100, Math.round(elapsed / B2C_TOTAL * 100));
+    $("ba-bar").style.width = pct + "%";
+    $("ba-pct").textContent = pct + "%";
+    for (var s = 0; s < B2C_STEP_TIMES.length; s++){
+      var li = items[s];
+      if (elapsed >= B2C_STEP_TIMES[s]){
+        li.classList.remove("run"); li.classList.add("done");
+        li.querySelector(".dot").textContent = "✓";
+      } else if (s === 0 || elapsed >= B2C_STEP_TIMES[s - 1]){
+        li.classList.add("run");
+        li.querySelector(".dot").textContent = "…";
+        $("ba-status").textContent = B2C_STEP_LABELS[s];
+      }
+    }
+    if (elapsed >= B2C_TOTAL){
+      clearInterval(b2cTimer);
+      $("ba-bar").style.width = "100%";
+      $("ba-pct").textContent = "100%";
+      $("ba-status").textContent = "분석 완료";
+      $("btn-b2c-to-result").disabled = false;
+      $("ba-wait-note").textContent = "분석이 끝났습니다. 결과를 확인해 주세요.";
+    }
+  }, 100);
+}
+$("btn-b2c-to-result").addEventListener("click", function(){
+  renderB2cResult();
+  showScreen("screen-b2c-result");
+});
+
+/* ---------- B2C: result ---------- */
+function renderB2cResult(){
+  $("br-date").textContent = todayKo();
+  $("br-firm").textContent = state.bFirm;
+  $("br-region").textContent = state.bRegion;
+}
+var callBtns = document.querySelectorAll(".b2c-call");
+for (var ci = 0; ci < callBtns.length; ci++){
+  callBtns[ci].addEventListener("click", function(){
+    toast("시연판이라 실제 전화 연결은 되지 않습니다. 예시 번호입니다.");
+  });
+}
+$("btn-b2c-restart").addEventListener("click", function(){
+  state.bFirm = "서초분식";
+  state.bRegion = "서울 서초구";
+  $("b-firm").value = state.bFirm;
+  $("b-region").value = state.bRegion;
+  showScreen("screen-b2c-entry");
+});
+
+/* ---------- 4. onboarding wizard ---------- */
+function obStep(n){
+  for (var i = 1; i <= 4; i++){
+    $("ob-step-" + i).style.display = (i === n) ? "block" : "none";
+    var w = document.querySelector('.wstep[data-w="' + i + '"]');
+    w.classList.remove("active","done");
+    if (i < n) w.classList.add("done");
+    if (i === n) w.classList.add("active");
+  }
+  window.scrollTo(0, 0);
+}
+function buildSpecChecks(){
+  var box = $("ob-specs");
+  box.innerHTML = "";
+  SPEC_OPTIONS.forEach(function(spec){
+    var label = document.createElement("label");
+    label.className = "checkline";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.value = spec.name;
+    cb.checked = state.specialties.indexOf(spec.name) !== -1;
+    cb.addEventListener("change", function(){
+      var idx = state.specialties.indexOf(spec.name);
+      if (cb.checked && idx === -1) state.specialties.push(spec.name);
+      if (!cb.checked && idx !== -1) state.specialties.splice(idx, 1);
+    });
+    var txt = document.createElement("span");
+    txt.innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = spec.name;
+    var sm = document.createElement("small");
+    sm.textContent = spec.desc;
+    txt.appendChild(b);
+    txt.appendChild(sm);
+    label.appendChild(cb);
+    label.appendChild(txt);
+    box.appendChild(label);
+  });
+}
+$("ob-next-1").addEventListener("click", function(){
+  state.firm = $("ob-firm").value.trim() || state.firm;
+  state.region = $("ob-region").value.trim() || state.region;
+  state.phone = $("ob-phone").value.trim() || state.phone;
+  state.rep = $("ob-rep").value.trim() || state.rep;
+  state.slug = makeSlug(state.firm);
+  $("ob-slug").value = state.slug;
+  obStep(2);
+});
+$("ob-back-2").addEventListener("click", function(){ obStep(1); });
+$("ob-next-2").addEventListener("click", function(){
+  if (state.specialties.length === 0){
+    toast("전문분야를 1개 이상 골라주세요.");
+    return;
+  }
+  state.intro = $("ob-intro").value.trim() || state.intro;
+  obStep(3);
+});
+$("ob-back-3").addEventListener("click", function(){ obStep(2); });
+$("ob-slug").addEventListener("input", function(){
+  var v = $("ob-slug").value.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  if (v !== $("ob-slug").value) $("ob-slug").value = v;
+  state.slug = v;
+});
+$("ob-generate").addEventListener("click", function(){
+  var v = $("ob-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  if (!v){
+    toast("홈페이지 주소를 입력해 주세요.");
+    return;
+  }
+  state.slug = v;
+  obStep(4);
+  runGeneration();
+});
+
+/* generation: live progress, ~6s, well under 30s */
+var GEN_TOTAL = 6;
+var GEN_STEPS = [
+  { t: 0.8, label: "홈페이지 뼈대 만드는 중…" },
+  { t: 2.2, label: "소개·전문분야 페이지 작성 중…" },
+  { t: 3.8, label: "AI 검색 구조 적용 중…" },
+  { t: 5.2, label: "자가진단 위젯 연결 중…" }
+];
+var genTimer = null;
+function runGeneration(){
+  var items = document.querySelectorAll("#g-steps li");
+  for (var i = 0; i < items.length; i++){
+    items[i].classList.remove("run","done");
+    items[i].querySelector(".dot").textContent = "";
+  }
+  $("g-bar").style.width = "0%";
+  $("g-status").textContent = GEN_STEPS[0].label;
+  var start = Date.now();
+  if (genTimer) clearInterval(genTimer);
+  genTimer = setInterval(function(){
+    var elapsed = (Date.now() - start) / 1000;
+    var pct = Math.min(100, Math.round(elapsed / GEN_TOTAL * 100));
+    $("g-bar").style.width = pct + "%";
+    for (var s = 0; s < GEN_STEPS.length; s++){
+      var li = items[s];
+      if (elapsed >= GEN_STEPS[s].t + 1.2){
+        li.classList.remove("run"); li.classList.add("done");
+        li.querySelector(".dot").textContent = "✓";
+      } else if (elapsed >= GEN_STEPS[s].t){
+        li.classList.add("run");
+        li.querySelector(".dot").textContent = "…";
+        $("g-status").textContent = GEN_STEPS[s].label;
+      }
+    }
+    if (elapsed >= GEN_TOTAL){
+      clearInterval(genTimer);
+      $("g-bar").style.width = "100%";
+      $("g-status").textContent = "완성!";
+      renderFinished();
+      setTimeout(function(){ showScreen("screen-finished"); }, 600);
+    }
+  }, 100);
+}
+
+/* ---------- 5. finished ---------- */
+function renderFinished(){
+  var url = "semoreport.com/s/" + state.slug;
+  $("fin-firm").textContent = state.firm;
+  $("fin-url").textContent = url;
+  $("site-url").textContent = url;
+  $("site-firm").textContent = state.firm;
+  var regionShort = state.region.replace("서울 ", "");
+  $("site-hero").innerHTML = "";
+  var h = document.createElement("span");
+  h.textContent = regionShort + " 법인세·부가세, " + state.firm + "이 함께합니다";
+  $("site-hero").appendChild(h);
+  $("site-intro").textContent = state.intro;
+  var chips = $("site-specs");
+  chips.innerHTML = "";
+  state.specialties.forEach(function(s){
+    var c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = s;
+    chips.appendChild(c);
+  });
+  var firstSpec = (state.specialties[0] || "법인세").replace(/\s+/g, "");
+  $("site-spec-url").textContent = url + "/" + firstSpec;
+  $("site-rep").textContent = state.rep;
+  $("site-phone").textContent = state.phone;
+  $("site-addr").textContent = state.region + " 서초대로 77길 11, 3층";
+  $("consult-ok").classList.remove("show");
+  $("widget-result").style.display = "none";
+}
+$("btn-copy-url").addEventListener("click", function(){
+  var url = "https://" + $("fin-url").textContent;
+  function done(ok){
+    toast(ok ? "주소를 복사했습니다." : "복사 실패 — 주소를 길게 눌러 복사해 주세요.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ fallbackCopy(url, done); });
+  } else {
+    fallbackCopy(url, done);
+  }
+});
+function fallbackCopy(text, done){
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    done(ok);
+  } catch (e){ done(false); }
+}
+$("btn-consult").addEventListener("click", function(){
+  var name = $("c-name").value.trim();
+  var phone = $("c-phone").value.trim();
+  if (!name || !phone){
+    toast("이름과 연락처를 입력해 주세요.");
+    return;
+  }
+  $("consult-ok").classList.add("show");
+});
+$("btn-widget").addEventListener("click", function(){
+  var biz = $("w-biz").value;
+  var sales = $("w-sales").value;
+  var staff = $("w-staff").value;
+  var you = 62, avg = 48;
+  if (sales === "1억 미만") you = 54;
+  if (sales === "5억~10억") you = 68;
+  if (sales === "10억 이상") you = 74;
+  if (staff === "10명 이상") you += 4;
+  if (staff === "없음") you -= 4;
+  you = Math.max(30, Math.min(92, you));
+  var verdict = you > avg
+    ? "동종업계 평균보다 세금·인건비 부담이 높은 편입니다."
+    : "동종업계 평균보다 세금·인건비 부담이 낮은 편입니다.";
+  $("w-verdict").textContent = "“" + biz + " · " + sales + " · " + staff + "” — " + verdict;
+  $("widget-result").style.display = "block";
+  $("w-bar-you").style.width = "0%";
+  $("w-bar-avg").style.width = "0%";
+  setTimeout(function(){
+    $("w-bar-you").style.width = you + "%";
+    $("w-bar-avg").style.width = avg + "%";
+  }, 60);
+});
+$("btn-widget-cta").addEventListener("click", function(){
+  var sec = $("consult-sec");
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("c-name").focus();
+});
+$("btn-upsell-consult").addEventListener("click", function(){
+  var sec = $("consult-sec");
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("c-name").focus();
+});
+$("btn-restart").addEventListener("click", function(){
+  state.firm = "한결세무회계사무소";
+  state.region = "서울 서초구";
+  state.phone = "02-1234-5678";
+  state.rep = "김한결 세무사";
+  state.intro = "서초구 법인세·부가세 전문, 중소기업과 소상공인의 세무 파트너입니다.";
+  state.specialties = ["법인세 신고", "부가가치세"];
+  state.slug = "hangyeol-tax";
+  state.urlChoice = "hangyeol-tax.com";
+  $("f-firm").value = state.firm;
+  $("f-region").value = state.region;
+  showScreen("screen-entry");
+});
+})();
+</script>
+</body>
+</html>
