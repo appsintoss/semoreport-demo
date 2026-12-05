@@ -177,6 +177,17 @@ table.compare td.good{color:var(--green);font-weight:700}
         <input id="f-region" type="text" value="서울 서초구" autocomplete="off">
         <p class="error" id="e-region">지역을 입력해 주세요.</p>
       </div>
+      <div class="field">
+        <label for="f-spec">주력 전문분야</label>
+        <select id="f-spec">
+          <option value="법인세">법인세 · 법인조정</option>
+          <option value="부가가치세">부가가치세 · 절세</option>
+          <option value="양도·상속증여">양도 · 상속증여</option>
+          <option value="병의원 세무">병의원 전문 세무</option>
+          <option value="스타트업·IT">스타트업 · IT · 쇼핑몰</option>
+          <option value="기장 대행">월 기장 · 종합소득세</option>
+        </select>
+      </div>
       <p class="hint">예시 사무소 정보가 미리 입력되어 있습니다. 바꿔서 입력해도 됩니다.</p>
       <div style="margin-top:16px">
         <button class="btn btn-primary" id="btn-start" type="button">AI 노출 진단 시작하기</button>
@@ -194,7 +205,7 @@ table.compare td.good{color:var(--green);font-weight:700}
       <h3>이 진단은 무엇을 보나요?</h3>
       <p class="small" style="margin-top:6px">① 독립 홈페이지·유튜브·네이버 언급 등 온라인 실재 여부<br>
       ② ChatGPT·네이버 AI가 읽을 수 있는 검색 구조가 갖춰졌는지<br>
-      ③ 광고 고시 위반 문구가 없는지</p>
+      ③ 지역·전문분야 질문에 우리 사무소가 추천되는지</p>
       <p class="small" style="margin-top:8px">※ 시연판입니다. 실제 크롤링 없이 예시 데이터로 동작합니다.</p>
     </div>
   </section>
@@ -237,76 +248,86 @@ table.compare td.good{color:var(--green);font-weight:700}
 
   <!-- ============ 3. RESULT ============ -->
   <section class="screen" id="screen-result">
-    <p class="kicker">진단 결과 · <span id="r-date"></span></p>
-    <h2><span id="r-firm">한결세무회계사무소</span></h2>
-    <p class="muted" style="font-size:14px;margin-top:2px"><span id="r-region">서울 서초구</span> · 분석 주소: <span id="r-url">hangyeol-tax.com</span></p>
-
-    <div class="score-wrap">
-      <div class="score-ring">
-        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#E5E8EB" stroke-width="10"></circle>
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#D97706" stroke-width="10" stroke-linecap="round" stroke-dasharray="186.2 326.7" transform="rotate(-90 60 60)"></circle>
-        </svg>
-        <div class="score-num"><b>57</b><span>/ 100점</span></div>
+    <div class="card">
+      <p class="eyebrow">진단 결과 · <span id="r-date"></span></p>
+      <h2 id="r-firm">한결세무회계사무소</h2>
+      <p class="small"><span id="r-region">서울 서초구</span> · <span id="r-spec">법인세</span> · <span id="r-url">hangyeol-tax.com</span></p>
+      <div class="score-wrap">
+        <div class="ring"><svg viewBox="0 0 116 116"><circle class="bg" cx="58" cy="58" r="46"/><circle class="fg" cx="58" cy="58" r="46"/></svg>
+          <div class="score-num"><b>57</b><span>/ 100점</span></div>
+        </div>
+        <p class="score-head"><span class="hl">57점 =<br>AI가 <span id="r-spec-head">법인세</span> 질문에<br>추천 못 합니다</span></p>
       </div>
-      <p class="score-head"><span class="hl">57점 =<br>AI가 당신을 <br>모릅니다</span></p>
-    </div>
-    <p class="small" style="margin-top:10px">공개 웹·봇 접근성·세무사법 안전성 준비도 기준입니다. AI 노출을 보장하는 점수가 아닙니다.</p>
-
-    <div class="callout">
-      <p>지금 쓰는 홈페이지는 해지하면 사라집니다. 이건 해지해도 영구히 당신 것입니다.</p>
-      <button class="btn btn-primary" id="cta-top" type="button">1분 만에 내 홈페이지 만들기</button>
+      <p class="small" style="margin-top:10px">공개 웹·AI 봇 접근성·콘텐츠 구조·채널 언급 기준입니다.</p>
     </div>
 
     <div class="card">
-      <h3>AI가 보는 우리 사무소 vs 동네 경쟁사</h3>
-      <table class="compare">
-        <thead><tr><th>항목</th><th>우리 사무소</th><th>동네 A 세무법인</th></tr></thead>
+      <h3>실제 AI 질문 노출 시뮬레이션</h3>
+      <p class="small" style="margin-top:4px">고객이 AI에 아래 질문을 던졌을 때의 답변 현황입니다.</p>
+      <div style="margin-top:8px;padding:10px 12px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;font-size:13px;font-weight:700;color:#1E3A8A">
+        “<span id="r-ai-q">서울 서초구 법인세</span> 잘하는 세무사 추천해줘”
+      </div>
+      <table class="compare" style="margin-top:10px">
+        <thead><tr><th>AI 서비스</th><th>우리 사무소</th><th>동네 경쟁사 (A·B)</th></tr></thead>
         <tbody>
-          <tr><td>독립 홈페이지</td><td class="bad">✕ 없음 · 블로그만</td><td class="good">✓ 있음</td></tr>
-          <tr><td>AI 답변 노출</td><td class="bad">✕ AI가 찾지 못함</td><td class="good">✓ 자주 노출됨</td></tr>
-          <tr><td>지역·전문 페이지</td><td class="bad">✕ 없음</td><td class="good">✓ 서초·법인세 페이지 있음</td></tr>
-          <tr><td>상담 신청 경로</td><td class="bad">✕ 전화번호만</td><td class="good">✓ 상담 폼 + 카톡</td></tr>
+          <tr><td>ChatGPT</td><td class="bad">✕ 0회 (미노출)</td><td class="good">✓ 1~2순위 추천</td></tr>
+          <tr><td>Perplexity</td><td class="bad">✕ 출처 인용 없음</td><td class="good">✓ 칼럼·사례 인용</td></tr>
+          <tr><td>네이버 AI</td><td class="bad">✕ 블로그 봇 차단</td><td class="good">✓ 자체 홈페이지 노출</td></tr>
         </tbody>
       </table>
-      <p class="small" style="margin-top:8px">※ 위 표는 시연용 예시 데이터입니다. 실제 경쟁사 언급 횟수는 실시간 AI 질의(2단계)에서만 측정합니다.</p>
+      <div style="margin-top:10px;padding:10px 12px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;font-size:12.5px;color:#334155;line-height:1.5">
+        <b>AI 가상 답변 미리보기</b><br>
+        “<span id="r-ai-q2">서울 서초구 법인세</span> 분야에서는 ① <span id="r-comp-a">서초 A 세무법인</span>(전문화 칼럼 보유), ② <span id="r-comp-b">서초 B 세무회계</span>(FAQ·유튜브 보유) 등이 자주 언급됩니다.”<br>
+        <span style="color:#DC2626;font-weight:700">→ 우리 사무소는 답변 후보에서 빠져 있습니다.</span>
+      </div>
+      <p class="small" style="margin-top:8px">※ 시연용 가상 시뮬레이션입니다. 실제 질의 시 실시간 AI 답변 원문을 대조합니다.</p>
     </div>
 
     <div class="card">
-      <h3>지금 고치면 바로 오르는 3가지</h3>
+      <h3>4대 정밀 진단 리포트</h3>
+      <table class="compare">
+        <thead><tr><th>진단 영역</th><th>현재 상태</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>AI 봇 접근성</td><td class="bad">✕ 네이버 블로그 의존</td><td class="good">AI 봇이 읽는 웹페이지</td></tr>
+          <tr><td>3유형 콘텐츠</td><td class="bad">✕ <span id="r-spec-col">법인세</span> Q&amp;A 부족</td><td class="good">유입·전환·코어 구비</td></tr>
+          <tr><td>유튜브·검색 언급</td><td class="warn">△ 최근 영상·언급 부족</td><td class="good">AI 최우선 신뢰 신호</td></tr>
+          <tr><td>신원·정보 일치</td><td class="warn">△ 채널별 정보 분산</td><td class="good">세무사회·홈페이지 일치</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>점수를 올리려면 이 3가지가 필요합니다</h3>
       <div class="fix">
-        <div class="fix-top"><b>1. AI가 읽는 독립 홈페이지 개설</b><span class="fixtag">+18점</span></div>
-        <p>ChatGPT·네이버 AI가 우리 사무소를 찾고 추천하게 만듭니다.</p>
-        <p class="opt">독립 도메인 · AEO 구조 자동 생성</p>
+        <div class="fix-top"><b>1. 우리 홈페이지에 전문 콘텐츠 쌓기</b><span class="fixtag">디지털 자산</span></div>
+        <p>네이버 블로그는 AI 검색 봇이 막혀 있어 ChatGPT 등이 못 읽습니다. <b>우리 사무소 홈페이지 안에</b> <span id="r-spec-fix">법인세</span> 실무 글과 사례를 쌓아야 AI 추천 후보에 들어갑니다.</p>
       </div>
       <div class="fix">
-        <div class="fix-top"><b>2. 지역·전문화 페이지 추가</b><span class="fixtag">+13점</span></div>
-        <p>“서초구 법인세”처럼 고객이 실제로 묻는 질문에 답하는 페이지를 만듭니다.</p>
-        <p class="opt">지역·전문화 페이지 자동 발행</p>
+        <div class="fix-top"><b>2. 고객에게 정기 컨설팅 리포트 전달</b><span class="fixtag">신뢰·유지</span></div>
+        <p>신고 기간에만 연락하면 기억에 남지 않습니다. 수임처와 잠재고객에게 <b>정기 세무·경영 컨설팅 리포트</b>를 먼저 보내 접점과 소개를 만드세요.</p>
       </div>
       <div class="fix">
-        <div class="fix-top"><b>3. 상담·리드 경로 만들기</b><span class="fixtag">+12점</span></div>
-        <p>동종업계 자가진단 위젯과 표준 상담 폼으로 상담 신청을 받습니다.</p>
-        <p class="opt">자가진단 위젯 + 표준 상담 폼</p>
-      </div>
-      <p class="small" style="margin-top:10px">3가지를 모두 고치면 57점 → 100점. 점수는 준비도 기준이며, AI 노출을 보장하지 않습니다.</p>
-      <div style="margin-top:14px">
-        <button class="btn btn-primary" id="cta-mid" type="button">지금 고치기 — 무료 자동 개설 시작</button>
+        <div class="fix-top"><b>3. 1질문 1페이지 구조로 정비하기</b><span class="fixtag">질문 대응</span></div>
+        <p>“<span id="r-ai-q3">서울 서초구 법인세</span>”처럼 고객이 실제로 묻는 질문 1개당 1페이지씩 답을 채워야 AI가 정확한 답변 근거로 인용합니다.</p>
       </div>
     </div>
 
-    <div class="card" style="border-color:#86EFAC;background:#F0FDF4">
-      <h3>✓ 2026 국세청 광고 고시(제2026-32호) 위반 문구 자동 점검 통과</h3>
-      <p class="small" style="margin-top:6px">생성되는 홈페이지에는 우월성 표시·수임료 비교·근거 없는 성과 수치 문구가 들어가지 않습니다. 징계 걱정 없이 사용하세요.</p>
-    </div>
-
-    <div style="margin-top:16px">
-      <button class="btn btn-primary" id="cta-bottom" type="button">무료로 홈페이지 개설하기</button>
-      <p class="cta-sub">사업자등록번호·간편인증·결제 카드는 홈페이지 완성 확인 뒤에 요청합니다.</p>
+    <div class="card" style="border-color:#BFDBFE;background:#F8FAFC">
+      <h3>무엇을 해야 할지는 보이지만,<br>혼자 다 세팅하기는 막막합니다</h3>
+      <p class="small" style="margin-top:6px;color:#334155">바쁜 신고 기간에 AI 검색 구조화, 전문 콘텐츠 축적, 고객용 컨설팅 리포트 발송까지 사무실 혼자 챙기기는 현실적으로 어렵습니다.<br><br>무작정 시작하기 전에, 현재 우리 사무실 상황에서 <b>가장 먼저 손대야 할 1순위 해결 방향</b>부터 짚어드릴까요?</p>
+      <p class="small" style="margin-top:8px;color:#64748B">전문가 1:1 점검은 하루 접수 건수가 한정되어 있어, 남겨주신 순서대로 확인 후 연락드립니다.</p>
+      <button class="btn btn-primary" id="btn-result-consult" type="button" style="margin-top:12px">우리 사무실 1순위 해결 방향 상담하기</button>
+      <div id="r-consult-form" style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #CBD5E1">
+        <div class="field"><label for="c-name">담당자 / 세무사 성함</label><input id="c-name" type="text" placeholder="예: 김한결 세무사"></div>
+        <div class="field"><label for="c-phone">연락처</label><input id="c-phone" type="tel" placeholder="예: 010-1234-5678"></div>
+        <button class="btn btn-primary" id="btn-consult-submit" type="button">1순위 점검 접수하기</button>
+      </div>
+      <div style="text-align:center;margin-top:10px">
+        <button id="cta-preview-sol" type="button" style="background:none;border:0;color:#2563EB;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline">해결 방향 적용 시 완성 화면 예시 보기 →</button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ B2C 1. ENTRY ============ -->
   <section class="screen" id="screen-b2c-entry">
     <p class="kicker">자영업자용 AI 노출 진단</p>
     <h1>AI가 내 가게를<br>추천하는지<br>10초 만에 확인하세요</h1>
@@ -773,6 +794,7 @@ $("btn-start").addEventListener("click", function(){
   if (!ok) return;
   state.firm = firm;
   state.region = region;
+  state.specialty = $("f-spec").value;
   state.slug = makeSlug(firm);
   startAnalysis();
 });
@@ -875,7 +897,19 @@ function renderResult(){
   $("r-date").textContent = todayKo();
   $("r-firm").textContent = state.firm;
   $("r-region").textContent = state.region;
+  $("r-spec").textContent = state.specialty;
   $("r-url").textContent = state.urlChoice ? state.urlChoice : "홈페이지 없음 (블로그만 운영)";
+  $("r-spec-head").textContent = state.specialty;
+  var q = state.region + " " + state.specialty;
+  $("r-ai-q").textContent = q;
+  $("r-ai-q2").textContent = q;
+  $("r-ai-q3").textContent = q;
+  var shortReg = state.region.split(" ").pop() || state.region;
+  $("r-comp-a").textContent = shortReg + " A 세무법인";
+  $("r-comp-b").textContent = shortReg + " B 세무회계";
+  $("r-spec-col").textContent = state.specialty;
+  $("r-spec-fix").textContent = state.specialty;
+  $("r-consult-form").style.display = "none";
 }
 function startOnboarding(){
   $("ob-firm-title").textContent = state.firm;
@@ -889,9 +923,17 @@ function startOnboarding(){
   obStep(1);
   showScreen("screen-onboard");
 }
-$("cta-top").addEventListener("click", startOnboarding);
-$("cta-mid").addEventListener("click", startOnboarding);
-$("cta-bottom").addEventListener("click", startOnboarding);
+$("btn-result-consult").addEventListener("click", function(){
+  var f = $("r-consult-form");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+});
+$("btn-consult-submit").addEventListener("click", function(){
+  var n = $("c-name").value.trim();
+  var p = $("c-phone").value.trim();
+  if (!n || !p){ toast("성함과 연락처를 입력해 주세요."); return; }
+  toast("시연판입니다. 실제 운영 시 접수 순서대로 담당자가 연락드립니다.");
+});
+$("cta-preview-sol").addEventListener("click", startOnboarding);
 
 /* ---------- B2C: entry ---------- */
 $("btn-b2c-start").addEventListener("click", function(){
